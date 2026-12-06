@@ -6,7 +6,7 @@
 - 本仓库：<https://github.com/lingyun14beta/astrbot-endfield-kb-index>
 - ModelScope 镜像：<https://modelscope.cn/datasets/lingyun14/astrbot-endfield-kb-index>
 
-当前索引：`1.7.2-r1`，17,177 篇 / 3,839,236 字 / 出处 10,140 处，schema 2。
+当前索引：`1.7.2-r3`，17,056 篇 / 3,812,015 字 / 出处 9,762 处，schema 2；已清理噪声、标题去重、引用解析，并用 `doc_kind` 区分图鉴、短文、邮件、任务等形式。
 
 ## 目录
 
@@ -22,7 +22,7 @@
 
 ```
 dist/
-├─ endfield_kb-1.7.2-r1.sqlite3.zip
+├─ endfield_kb-1.7.2-r3.sqlite3.zip
 ├─ endfield_kb-latest.sqlite3.zip
 ├─ *.sha256
 └─ manifest.json
@@ -35,15 +35,17 @@ dist/
 | 写法 | 含义 |
 |---|---|
 | `1.7.2` | 语料版本，跟着 PRTS 走 |
-| `1.7.2-r1` | **当前索引**：语料升到终末地 1.7.2 后的第一次修订，新增武陵城、应龙关、景玉谷等区域剧情与档案 |
-| `1.6.3-r3` | 上一版索引：同一份 1.6.3 语料，增加内容形式 / 角色 / 活动元数据，schema 仍为 2 |
+| `1.7.2-r3` | **当前索引**：清理噪声、标题去重、引用解析、空集合回填；`doc_kind` 继续保留，schema 仍为 2 |
+| `1.7.2-r2` | 上一版：增加 `doc_kind`，区分图鉴、短文、邮件、任务、提示、语音与互动 |
+| `1.7.2-r1` | 历史版本：语料升到终末地 1.7.2，新增武陵城、应龙关、景玉谷等区域剧情与档案 |
+| `1.6.3-r3` | 历史版本：同一份 1.6.3 语料，增加内容形式 / 角色 / 活动元数据 |
 | `1.6.3-r2` | 历史修订：清理游戏模板占位符（`#__time__#`、`__ltItems__#` 等） |
 | `1.6.3-r1` | 历史修订：清洗、分词、结构、许可文案等我们这边的优化 |
 
 修订号只解决「语料没变、我们的产物变了」。语料一变，前面的版本号跟着变，修订号从 `r1` 重新开始。
 
-- Tag：`data-v1.7.2-r1`，一版一 tag，资产只读
-- 版本化资产：`endfield_kb-1.7.2-r1.sqlite3.zip`
+- Tag：`data-v1.7.2-r3`，一版一 tag，资产只读
+- 版本化资产：`endfield_kb-1.7.2-r3.sqlite3.zip`
 - 别名资产：`endfield_kb-latest.sqlite3.zip`，覆盖更新
 - 索引内 `meta.index_version` 写的就是这个版本号，插件读它判断要不要更新
 - zip 使用固定成员名 `endfield_kb.sqlite3` 与固定时间戳，**同样的 sqlite 每次打包得到同样的 sha256**
@@ -53,12 +55,12 @@ dist/
 前置：本机有 PRTS 语料发布包（`~/.dsh/prts-corpus/releases/`），以及插件仓库。
 
 ```bash
-# 生成 sqlite（约 30–60 秒）
-python tools/build_index.py --index-version 1.7.2-r1 --out dist/endfield_kb.sqlite3
+# 生成 sqlite（约 40–80 秒）
+python tools/build_index.py --index-version 1.7.2-r3 --out dist/endfield_kb.sqlite3
 
 # 语料目录不是最新时手动指定
 python tools/build_index.py --corpus ~/.dsh/prts-corpus/releases/<release> \
-    --index-version 1.7.2-r1 --out dist/endfield_kb.sqlite3
+    --index-version 1.7.2-r3 --out dist/endfield_kb.sqlite3
 
 # 插件仓库不在同级目录时
 python tools/build_index.py --plugin-dir ../astrbot_plugin_endfield_kb \
@@ -68,7 +70,7 @@ python tools/build_index.py --plugin-dir ../astrbot_plugin_endfield_kb \
 ## 打包
 
 ```bash
-python scripts/package.py --input dist/endfield_kb.sqlite3 --version 1.7.2-r1 --out dist
+python scripts/package.py --input dist/endfield_kb.sqlite3 --version 1.7.2-r3 --out dist
 ```
 
 产出 zip、`.sha256` 与 `manifest.json`。`manifest.json` 的字段：
@@ -85,10 +87,10 @@ python scripts/package.py --input dist/endfield_kb.sqlite3 --version 1.7.2-r1 --
 
 ```bash
 # 只发 GitHub
-python scripts/publish.py --version 1.7.2-r1
+python scripts/publish.py --version 1.7.2-r3
 
 # 同时上传 ModelScope（需要 ms CLI）
-python scripts/publish.py --version 1.7.2-r1 --mirror
+python scripts/publish.py --version 1.7.2-r3 --mirror
 ```
 
 依赖：`gh`（已登录）与 `ms`（`pip install modelscope` 后登录）。

@@ -1,13 +1,13 @@
 {
-  "release_id": "endfield-1.7.2-r1",
+  "release_id": "endfield-1.7.2-r3",
   "schema_version": 2,
   "plugin_min_version": "1.1.1",
-  "documents": 17177,
-  "characters": 3839236,
-  "refs": 10140,
-  "built_at": "2026-11-27 19:12:07",
-  "sha256": "3ef1c2fbcf1ce53479a7929f941b958192301362818da09d598610243b7ded2c",
-  "size": 14675458,
+  "documents": 17056,
+  "characters": 3812015,
+  "refs": 9762,
+  "built_at": "2026-12-06 12:27:35",
+  "sha256": "622bab8912338043b0d627360fbabb3cf95dd35b373a785c88511bd26557a2af",
+  "size": 14639162,
   "urls": [
     "https://github.com/lingyun14beta/astrbot-endfield-kb-index/releases/latest/download/endfield_kb-latest.sqlite3.zip",
     "https://www.modelscope.cn/api/v1/datasets/lingyun14/astrbot-endfield-kb-index/repo?Revision=master&FilePath=endfield_kb-latest.sqlite3.zip"
