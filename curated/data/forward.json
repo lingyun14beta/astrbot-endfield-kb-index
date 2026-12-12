@@ -1,0 +1,38 @@
+[
+  {
+    "id": "c109-2026",
+    "title": "Comic Market 109 出展",
+    "kind": "event",
+    "start_at": "2026-12-29",
+    "end_at": "2026-12-31",
+    "timezone": "Asia/Tokyo",
+    "region": "jp",
+    "url": "https://www.comiket.co.jp/",
+    "note": "东京国际展示场 西3·4厅 No.1151；周边贩售、小册子与 coser 登场。",
+    "sort_order": 1
+  },
+  {
+    "id": "anniversary-2027",
+    "title": "1 周年 Fes",
+    "kind": "event",
+    "start_at": "2027-01-10",
+    "end_at": "2027-01-11",
+    "timezone": "Asia/Tokyo",
+    "region": "jp",
+    "url": "",
+    "note": "幕張メッセ；门票抽选 11/19 开始。",
+    "sort_order": 2
+  },
+  {
+    "id": "concert-2027",
+    "title": "2027 终末回响 · 镌宇留声",
+    "kind": "concert",
+    "start_at": null,
+    "end_at": null,
+    "timezone": "Asia/Shanghai",
+    "region": "cn",
+    "url": "https://endfield.hypergryph.com/news/",
+    "note": "国服售票已开启，场次与日期未公布。",
+    "sort_order": 3
+  }
+]

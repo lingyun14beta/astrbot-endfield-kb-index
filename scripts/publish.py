@@ -16,7 +16,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-ASSETS = ("*.zip", "*.sha256", "manifest.json", "README.md", "LICENSE-INDEX.txt")
+ASSETS = ("manifest.json", "README.md", "LICENSE-INDEX.txt")
 
 
 def run(cmd: list[str], check: bool = True) -> subprocess.CompletedProcess:
@@ -45,6 +45,18 @@ def main() -> int:
     assets: list[str] = []
     for pattern in ASSETS:
         assets.extend(str(p) for p in sorted(args.dist.glob(pattern)))
+    for name in (
+        f"endfield_kb-{args.version}.sqlite3.zip",
+        "endfield_kb-latest.sqlite3.zip",
+    ):
+        archive = args.dist / name
+        if not archive.is_file():
+            print(f"缺少资产：{archive}", file=sys.stderr)
+            return 2
+        assets.append(str(archive))
+        checksum = args.dist / f"{name}.sha256"
+        if checksum.is_file():
+            assets.append(str(checksum))
 
     run(
         [

@@ -1,4 +1,4 @@
-﻿dist-beta/
+dist-beta/
 dist/
 *.sqlite3
 *.sqlite3.zip
@@ -7,3 +7,14 @@ dist/
 __pycache__/
 *.pyc
 .venv/
+curated/raw/
+
+# 凭证（微博 / X 的 cookie 只放本机，绝不入库）
+*cookie*
+*.token
+*.secret
+
+# 抓取临时产物
+*_ckpt.json
+candidates-*.csv
+curated/candidates.csv

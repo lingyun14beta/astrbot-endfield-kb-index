@@ -61,6 +61,12 @@ def main() -> int:
         default="",
         help="索引修订号，如 1.6.3-r1；写入 meta.index_version，插件据此判断更新",
     )
+    parser.add_argument(
+        "--db-sequence",
+        type=int,
+        default=0,
+        help="数据库序号，用于三版本兼容窗口；0 表示不写",
+    )
     args = parser.parse_args()
 
     plugin_dir = find_plugin_dir(args.plugin_dir)
@@ -74,7 +80,12 @@ def main() -> int:
     print(f"插件：{plugin_dir}")
     print(f"语料：{corpus_root}")
 
-    stats = build_index(corpus_root, args.out, index_version=args.index_version)
+    stats = build_index(
+        corpus_root,
+        args.out,
+        index_version=args.index_version,
+        db_sequence=args.db_sequence,
+    )
     print(
         "完成：{documents} 篇，{characters} 字，{seconds} 秒，{size_mb} MB".format(
             **stats

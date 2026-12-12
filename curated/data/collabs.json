@@ -1,0 +1,470 @@
+[
+  {
+    "id": "beard-papas",
+    "partner": "Beard Papa's",
+    "franchise": "Beard Papa's",
+    "partner_type": "food",
+    "canonical_name": "Beard Papa's × 终末地",
+    "aliases": ["Beard Papa's", "胡子爸爸"],
+    "description": "美国与日本地区的泡芙联动。"
+  },
+  {
+    "id": "happy-lemon",
+    "partner": "Happy Lemon",
+    "franchise": "Happy Lemon",
+    "partner_type": "drink",
+    "canonical_name": "Happy Lemon × 终末地",
+    "aliases": ["Happy Lemon", "快乐柠檬"],
+    "description": "美国地区茶饮联动。"
+  },
+  {
+    "id": "m-rage",
+    "partner": "M.RAGE Apparel",
+    "franchise": "M.RAGE",
+    "partner_type": "retail",
+    "canonical_name": "M.RAGE Apparel × 终末地",
+    "aliases": ["M.RAGE", "M.RAGE Apparel"],
+    "description": "LVL UP EXPO 2026 首发的服饰联动。"
+  },
+  {
+    "id": "round1",
+    "partner": "ROUND1",
+    "franchise": "ROUND1",
+    "partner_type": "offline",
+    "canonical_name": "ROUND1 × 终末地",
+    "aliases": ["ROUND1", "ラウンドワン"],
+    "description": "日本与美国的保龄球/卡拉 OK 线下联动。"
+  },
+  {
+    "id": "lawson",
+    "partner": "罗森",
+    "franchise": "LAWSON",
+    "partner_type": "retail",
+    "canonical_name": "罗森 × 终末地",
+    "aliases": ["罗森", "LAWSON", "ローソン"],
+    "description": "国服线下便利店联动。"
+  },
+  {
+    "id": "alipay",
+    "partner": "支付宝",
+    "franchise": "Alipay",
+    "partner_type": "platform",
+    "canonical_name": "支付宝 × 终末地",
+    "aliases": ["支付宝", "Alipay"],
+    "description": "国服支付宝皮肤、贴纸与一卡通联动。"
+  },
+  {
+    "id": "meituan",
+    "partner": "美团充电宝",
+    "franchise": "Meituan",
+    "partner_type": "offline",
+    "canonical_name": "美团充电宝 × 终末地",
+    "aliases": ["美团", "美团充电宝"],
+    "description": "国服共享充电宝线下联动。"
+  },
+  {
+    "id": "sushiro",
+    "partner": "寿司郎",
+    "franchise": "Sushiro",
+    "partner_type": "food",
+    "canonical_name": "寿司郎 × 终末地",
+    "aliases": ["寿司郎", "Sushiro", "スシロー"],
+    "description": "台湾/香港地区主题店联动。"
+  },
+  {
+    "id": "zone-energy",
+    "partner": "ZONe ENERGY",
+    "franchise": "ZONe",
+    "partner_type": "drink",
+    "canonical_name": "ZONe ENERGY × 终末地",
+    "aliases": ["ZONe", "ZONe ENERGY"],
+    "description": "日本地区能量饮料联动。"
+  },
+  {
+    "id": "ginza-mitsukoshi",
+    "partner": "银座三越",
+    "franchise": "Mitsukoshi",
+    "partner_type": "offline",
+    "canonical_name": "银座三越 × 终末地",
+    "aliases": ["银座三越", "Ginza Mitsukoshi"],
+    "description": "日本地区线下活动。"
+  },
+  {
+    "id": "pizza-la",
+    "partner": "PIZZA-LA",
+    "franchise": "PIZZA-LA",
+    "partner_type": "food",
+    "canonical_name": "PIZZA-LA × 终末地",
+    "aliases": ["PIZZA-LA", "ピザーラ"],
+    "description": "日本地区披萨联动。"
+  },
+  {
+    "id": "naver-webtoon",
+    "partner": "Naver Webtoon",
+    "franchise": "Naver",
+    "partner_type": "platform",
+    "canonical_name": "Naver Webtoon × 终末地",
+    "aliases": ["Naver Webtoon", "네이버 웹툰"],
+    "description": "韩国地区 Webtoon 创作大赛。"
+  },
+  {
+    "id": "uniqlo",
+    "partner": "优衣库",
+    "franchise": "UNIQLO",
+    "partner_type": "retail",
+    "canonical_name": "优衣库 × 终末地",
+    "aliases": ["优衣库", "UNIQLO", "ユニクロ"],
+    "description": "国服定制 T 恤/挂包联动。"
+  },
+  {
+    "id": "wandering-earth-3",
+    "partner": "电影《流浪地球3》",
+    "franchise": "流浪地球",
+    "partner_type": "film",
+    "canonical_name": "电影流浪地球3 × 终末地",
+    "aliases": ["流浪地球3", "流浪地球", "The Wandering Earth 3", "The Wandering Earth"],
+    "description": "与电影《流浪地球3》的联动，包含活动玩法、场景与联动装饰物品。"
+  },
+  {
+    "id": "burger-king",
+    "partner": "汉堡王",
+    "franchise": "Burger King",
+    "partner_type": "food",
+    "canonical_name": "汉堡王 × 终末地",
+    "aliases": ["汉堡王", "Burger King", "バーガーキング"],
+    "description": "国服联名套餐、51 家主题店与游戏内道具联动。"
+  },
+  {
+    "id": "fortnite",
+    "partner": "Fortnite",
+    "franchise": "Fortnite",
+    "partner_type": "game",
+    "canonical_name": "Fortnite × 终末地",
+    "aliases": ["Fortnite", "堡垒之夜", "フォートナイト"],
+    "description": "佩丽卡皮肤登陆 Fortnite。"
+  },
+  {
+    "id": "gigo",
+    "partner": "GiGO",
+    "franchise": "GiGO",
+    "partner_type": "offline",
+    "canonical_name": "GiGO × 终末地",
+    "aliases": ["GiGO", "ギーゴ"],
+    "description": "日本 GiGO 集团门店限定景品与联动鲷鱼烧。"
+  },
+  {
+    "id": "animate",
+    "partner": "Animate",
+    "franchise": "アニメイト",
+    "partner_type": "retail",
+    "canonical_name": "Animate × 终末地",
+    "aliases": ["Animate", "アニメイト", "安利美特"],
+    "description": "日本 Animate 门店商品、咖啡与快闪联动。"
+  },
+  {
+    "id": "shibuya-tsutaya",
+    "partner": "SHIBUYA TSUTAYA",
+    "franchise": "TSUTAYA",
+    "partner_type": "offline",
+    "canonical_name": "SHIBUYA TSUTAYA × 终末地",
+    "aliases": ["SHIBUYA TSUTAYA", "蔦屋書店"],
+    "description": "涩谷 TSUTAYA 快闪活动，含拍照点、小游戏与商品贩售。"
+  },
+  {
+    "id": "fivetowers",
+    "partner": "FIVETOWERS",
+    "franchise": "FIVETOWERS",
+    "partner_type": "offline",
+    "canonical_name": "FIVETOWERS × 终末地",
+    "aliases": ["FIVETOWERS"],
+    "description": "日本五座城市地标塔联动活动与线上商品贩售。"
+  },
+  {
+    "id": "suntory",
+    "partner": "三得利",
+    "franchise": "Suntory",
+    "partner_type": "drink",
+    "canonical_name": "三得利 × 终末地",
+    "aliases": ["三得利", "Suntory", "サントリー"],
+    "description": "日本全国三得利自动贩卖机限定标签罐。"
+  },
+  {
+    "id": "rage-st",
+    "partner": "Cafe&Bar RAGE ST",
+    "franchise": "RAGE ST",
+    "partner_type": "offline",
+    "canonical_name": "RAGE ST × 终末地",
+    "aliases": ["RAGE ST", "Cafe&Bar RAGE ST"],
+    "description": "日本联动咖啡厅，限定插画与联动菜单。"
+  },
+  {
+    "id": "nana-coffee",
+    "partner": "NANA COFFEE ROASTERS",
+    "franchise": "NANA COFFEE",
+    "partner_type": "food",
+    "canonical_name": "NANA COFFEE ROASTERS × 终末地",
+    "aliases": ["NANA COFFEE ROASTERS", "NANA COFFEE"],
+    "description": "泰国联名咖啡。"
+  },
+  {
+    "id": "little-tokyo",
+    "partner": "洛杉矶小东京",
+    "franchise": "Little Tokyo",
+    "partner_type": "offline",
+    "canonical_name": "洛杉矶小东京 × 终末地",
+    "aliases": ["Little Tokyo", "小东京", "小東京"],
+    "description": "美国洛杉矶小东京联名餐饮活动。"
+  },
+  {
+    "id": "chest-of-wonders",
+    "partner": "chest of wonders",
+    "franchise": "chest of wonders",
+    "partner_type": "food",
+    "canonical_name": "chest of wonders × 终末地",
+    "aliases": ["chest of wonders"],
+    "description": "巴西联名甜品与咖啡杯。"
+  },
+  {
+    "id": "snowtee",
+    "partner": "SNOWTEE",
+    "franchise": "SNOWTEE",
+    "partner_type": "drink",
+    "canonical_name": "SNOWTEE × 终末地",
+    "aliases": ["SNOWTEE"],
+    "description": "泰国联名果茶。"
+  },
+  {
+    "id": "nayuki",
+    "partner": "奈雪的茶",
+    "franchise": "奈雪",
+    "partner_type": "drink",
+    "canonical_name": "奈雪的茶 × 终末地",
+    "aliases": ["奈雪的茶", "奈雪", "Nayuki"],
+    "description": "国服联名茶饮与主题门店。"
+  },
+  {
+    "id": "qq-music",
+    "partner": "QQ音乐 / 酷狗音乐",
+    "franchise": "Tencent Music",
+    "partner_type": "platform",
+    "canonical_name": "QQ音乐 / 酷狗音乐 × 终末地",
+    "aliases": ["QQ音乐", "酷狗音乐", "QQ Music", "Kugou"],
+    "description": "国服音乐平台联动，含限定皮肤、头像框与播放器。"
+  },
+  {
+    "id": "unity-pudding",
+    "partner": "统一布丁",
+    "franchise": "统一",
+    "partner_type": "food",
+    "canonical_name": "统一布丁 × 终末地",
+    "aliases": ["统一布丁", "統一布丁", "Uni-President"],
+    "description": "繁中服联名甜品。"
+  },
+  {
+    "id": "badaling",
+    "partner": "八达岭长城",
+    "franchise": "八达岭",
+    "partner_type": "offline",
+    "canonical_name": "八达岭长城 × 终末地",
+    "aliases": ["八达岭长城", "八达岭", "Badaling"],
+    "description": "国服八达岭长城主题联动与线下活动。"
+  },
+  {
+    "id": "temu",
+    "partner": ".TEMU",
+    "franchise": ".TEMU",
+    "partner_type": "drink",
+    "canonical_name": ".TEMU × 终末地",
+    "aliases": [".TEMU", "TEMU"],
+    "description": "印度尼西亚联名茶饮与咖啡。"
+  },
+  {
+    "id": "shenzhou-media",
+    "partner": "神舟传媒",
+    "franchise": "中国航天",
+    "partner_type": "aerospace",
+    "canonical_name": "神舟传媒 × 终末地",
+    "aliases": ["神舟传媒", "镌宇铭星", "中国航天"],
+    "description": "「镌宇铭星」联动，含游戏内签到、纪录 PV 与 ID 上星活动。"
+  },
+  {
+    "id": "apple-store",
+    "partner": "Apple 授权专营店",
+    "franchise": "Apple",
+    "partner_type": "retail",
+    "canonical_name": "Apple 授权专营店 × 终末地",
+    "aliases": ["Apple 授权专营店", "Apple"],
+    "description": "全国数千家 Apple 授权专营店线下体验活动。"
+  },
+  {
+    "id": "flydigi",
+    "partner": "飞智",
+    "franchise": "Flydigi",
+    "partner_type": "hardware",
+    "canonical_name": "飞智 × 终末地",
+    "aliases": ["飞智", "Flydigi", "八爪鱼6"],
+    "description": "联名手柄与礼盒。"
+  },
+  {
+    "id": "prismland",
+    "partner": "PrismLand 塔卫二驿站",
+    "franchise": "PrismLand",
+    "partner_type": "offline",
+    "canonical_name": "PrismLand 塔卫二驿站 × 终末地",
+    "aliases": ["PrismLand", "塔卫二驿站"],
+    "description": "官方授权主题店。"
+  },
+  {
+    "id": "katsuya",
+    "partner": "吉豚屋",
+    "franchise": "吉豚屋",
+    "partner_type": "food",
+    "canonical_name": "吉豚屋 × 终末地",
+    "aliases": ["吉豚屋", "Katsuya", "かつや"],
+    "description": "台湾联名主题店。"
+  },
+  {
+    "id": "karayama",
+    "partner": "KARAYAMA",
+    "franchise": "KARAYAMA",
+    "partner_type": "food",
+    "canonical_name": "KARAYAMA × 终末地",
+    "aliases": ["KARAYAMA", "からやま"],
+    "description": "香港联名主题店。"
+  },
+  {
+    "id": "frank-burger",
+    "partner": "Frank Burger",
+    "franchise": "Frank Burger",
+    "partner_type": "food",
+    "canonical_name": "Frank Burger × 终末地",
+    "aliases": ["Frank Burger", "프랭크버거"],
+    "description": "韩国联名套餐与 12 家主题店。"
+  },
+  {
+    "id": "gs25",
+    "partner": "GS25",
+    "franchise": "GS25",
+    "partner_type": "retail",
+    "canonical_name": "GS25 × 终末地",
+    "aliases": ["GS25", "지에스25"],
+    "description": "韩国便利店联名商品与快闪店。"
+  },
+  {
+    "id": "galaxy-store",
+    "partner": "三星 Galaxy Store",
+    "franchise": "Samsung",
+    "partner_type": "platform",
+    "canonical_name": "Galaxy Store × 终末地",
+    "aliases": ["Galaxy Store", "갤럭시 스토어", "三星"],
+    "description": "韩国 Galaxy 配件版与快闪活动。"
+  },
+  {
+    "id": "seven-eleven-slurpee",
+    "partner": "7-ELEVEN 思乐冰",
+    "franchise": "7-ELEVEN",
+    "partner_type": "retail",
+    "canonical_name": "7-ELEVEN 思乐冰 × 终末地",
+    "aliases": ["7-ELEVEN", "7-11", "思樂冰", "思乐冰"],
+    "description": "台湾 7-ELEVEN 思乐冰联名杯身、虚宝与周边。"
+  },
+  {
+    "id": "esports-cafe",
+    "partner": "全国 eスポーツカフェ 10 店",
+    "franchise": "e-sports cafe",
+    "partner_type": "offline",
+    "canonical_name": "eスポーツカフェ × 终末地",
+    "aliases": ["ESPORTS CAFE", "eスポーツカフェ", "危機契約チャレンジ"],
+    "description": "日本 10 家电竞咖啡厅的「危机合约」挑战活动。"
+  },
+  {
+    "id": "orb-cafe",
+    "partner": "ORBcafe",
+    "franchise": "ORB",
+    "partner_type": "food",
+    "canonical_name": "ORBcafe × 终末地",
+    "aliases": ["ORBcafe", "ORB cafe", "ステージコーチカフェ"],
+    "description": "日本 ORBcafe 主题合作咖啡。"
+  },
+  {
+    "id": "kabaya-tough",
+    "partner": "カバヤ タフグミ",
+    "franchise": "カバヤ",
+    "partner_type": "food",
+    "canonical_name": "タフグミ × 终末地",
+    "aliases": ["タフグミ", "カバヤ", "kabaya", "Tough Gummy"],
+    "description": "日本「高密度源石粉末试吃大会」联名软糖赠送活动。"
+  },
+  {
+    "id": "comebuy",
+    "partner": "COMEBUY",
+    "franchise": "COMEBUY",
+    "partner_type": "drink",
+    "canonical_name": "COMEBUY × 终末地",
+    "aliases": ["COMEBUY", "甘杯"],
+    "description": "德国 COMEBUY 联名饮品与主题日。"
+  },
+  {
+    "id": "picplay",
+    "partner": "PicaPlay",
+    "franchise": "PicaPlay",
+    "partner_type": "platform",
+    "canonical_name": "PicaPlay × 终末地",
+    "aliases": ["PicaPlay", "피카플레이"],
+    "description": "韩国 PC 房平台半周年纪念联动。"
+  },
+  {
+    "id": "bandai-shokugan",
+    "partner": "万代食玩",
+    "franchise": "万代南梦宫",
+    "partner_type": "food",
+    "canonical_name": "万代食玩 × 终末地",
+    "aliases": ["万代", "食玩", "BANDAI", "万代南梦宫"],
+    "description": "国服万代食玩联名零食，含亚克力挂件、徽章与磁贴。"
+  },
+  {
+    "id": "koi-the",
+    "partner": "KOI Thé",
+    "franchise": "KOI Thé",
+    "partner_type": "drink",
+    "canonical_name": "KOI Thé × 终末地",
+    "aliases": ["KOI Thé", "KOI", "KOI The"],
+    "description": "马来西亚与新加坡的联名饮品与周边。"
+  },
+  {
+    "id": "nagahama-whisky",
+    "partner": "長濱蒸溜所",
+    "franchise": "長浜浪漫ビール",
+    "partner_type": "drink",
+    "canonical_name": "長濱蒸溜所 × 终末地",
+    "aliases": ["長濱蒸溜所", "长滨蒸馏所", "Nagahama", "nagahama_whisky"],
+    "description": "两款联名威士忌，伊势丹 MOO:D MARK 限定发售。"
+  },
+  {
+    "id": "dxracer",
+    "partner": "DXRacer",
+    "franchise": "DXRacer",
+    "partner_type": "hardware",
+    "canonical_name": "DXRacer × 终末地",
+    "aliases": ["DXRacer", "迪锐克斯"],
+    "description": "Gamescom 2026 展台定制 Drifting 系列电竞椅。"
+  },
+  {
+    "id": "kopitagram",
+    "partner": "Kopitagram Coffee",
+    "franchise": "Kopitagram",
+    "partner_type": "drink",
+    "canonical_name": "Kopitagram Coffee × 终末地",
+    "aliases": ["Kopitagram", "Kopitagram Coffee"],
+    "description": "印度尼西亚联名咖啡。"
+  },
+  {
+    "id": "coco-bubble-tea",
+    "partner": "CoCo Bubble Tea",
+    "franchise": "CoCo",
+    "partner_type": "drink",
+    "canonical_name": "CoCo Bubble Tea × 终末地",
+    "aliases": ["CoCo", "CoCo Bubble Tea", "都可"],
+    "description": "泰国联名茶饮。"
+  }
+]

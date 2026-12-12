@@ -15,12 +15,14 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import sqlite3
 import zipfile
 from pathlib import Path
 
 MEMBER = "endfield_kb.sqlite3"
+CURATED_MEMBER = "z_curated.sqlite3"
 FIXED_TIME = (1980, 1, 1, 0, 0, 0)
 
 
@@ -33,14 +35,35 @@ def read_meta(db_path: Path) -> dict[str, str]:
         con.close()
 
 
-def write_zip(db_path: Path, target: Path) -> str:
-    """生成确定性 zip，返回 sha256。"""
-    info = zipfile.ZipInfo(MEMBER, date_time=FIXED_TIME)
-    info.compress_type = zipfile.ZIP_DEFLATED
-    info.external_attr = 0o644 << 16
+def write_zip(db_path: Path, target: Path, extras: dict[str, bytes] | None = None) -> str:
+    """生成确定性 zip，返回 sha256。
+
+    Args:
+        db_path: 剧情索引 sqlite。
+        target: 输出压缩包。
+        extras: 额外成员，例如 ``{"z_curated.sqlite3": b"..."}``。
+    """
     with zipfile.ZipFile(target, "w") as zf:
-        zf.writestr(info, db_path.read_bytes(), compresslevel=9)
+        for name, data in [
+            (MEMBER, db_path.read_bytes()),
+            *((extras or {}).items()),
+        ]:
+            info = zipfile.ZipInfo(name, date_time=FIXED_TIME)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            zf.writestr(info, data, compresslevel=9)
     return hashlib.sha256(target.read_bytes()).hexdigest()
+
+
+def read_curated(path: Path) -> dict:
+    """读取联名库的 meta 与计数。"""
+    con = sqlite3.connect(f"file:{path.as_posix()}?mode=ro", uri=True)
+    try:
+        meta = dict(con.execute("SELECT k, v FROM meta"))
+        instances = con.execute("SELECT count(*) FROM collab_instances").fetchone()[0]
+        return {"meta": meta, "instances": int(instances)}
+    finally:
+        con.close()
 
 
 def main() -> int:
@@ -55,13 +78,48 @@ def main() -> int:
         "--modelscope", default="lingyun14/astrbot-endfield-kb-index", help="owner/name"
     )
     parser.add_argument("--min-plugin", default="1.1.1", help="插件最低版本")
+    parser.add_argument(
+        "--curated",
+        type=Path,
+        default=None,
+        help="联名库 sqlite，一起打进压缩包并写进清单",
+    )
+    parser.add_argument(
+        "--db-sequence", type=int, default=0, help="数据库序号，如 4；留空从 -rN 推断"
+    )
+    parser.add_argument(
+        "--compatible-since",
+        type=int,
+        default=0,
+        help="兼容的最旧数据库序号；留空按最近 3 个计算",
+    )
     args = parser.parse_args()
 
     meta = read_meta(args.input)
     args.out.mkdir(parents=True, exist_ok=True)
 
+    sequence = args.db_sequence or int(meta.get("db_sequence") or 0)
+    if not sequence:
+        match = re.search(r"-r(\d+)$", args.version)
+        sequence = int(match.group(1)) if match else 0
+    compatible_since = args.compatible_since or (
+        max(1, sequence - 2) if sequence else 0
+    )
+
+    curated_bytes = None
+    curated_info = None
+    if args.curated:
+        curated_info = read_curated(args.curated)
+        curated_bytes = args.curated.read_bytes()
+        (args.out / "curated.sqlite3").write_bytes(curated_bytes)
+        curated_sha = hashlib.sha256(curated_bytes).hexdigest()
+        (args.out / "curated.sqlite3.sha256").write_text(
+            f"{curated_sha}  curated.sqlite3\n", encoding="utf-8"
+        )
+
+    extras = {CURATED_MEMBER: curated_bytes} if curated_bytes else None
     versioned = args.out / f"endfield_kb-{args.version}.sqlite3.zip"
-    sha = write_zip(args.input, versioned)
+    sha = write_zip(args.input, versioned, extras)
 
     latest = args.out / "endfield_kb-latest.sqlite3.zip"
     shutil.copy2(versioned, latest)
@@ -73,7 +131,11 @@ def main() -> int:
 
     manifest = {
         "release_id": f"endfield-{args.version}",
+        "manifest_version": 1,
+        "db_sequence": sequence,
+        "compatible_since": compatible_since,
         "schema_version": int(meta.get("schema_version", 0) or 0),
+        "min_plugin_version": args.min_plugin,
         "plugin_min_version": args.min_plugin,
         "documents": int(meta.get("documents", 0) or 0),
         "characters": int(meta.get("characters", 0) or 0),
@@ -87,11 +149,27 @@ def main() -> int:
             f"{args.modelscope}/repo?Revision=master&FilePath={latest.name}",
         ],
     }
+    if curated_info:
+        manifest["curated"] = {
+            "member": CURATED_MEMBER,
+            "sha256": hashlib.sha256(curated_bytes).hexdigest(),
+            "size": len(curated_bytes),
+            "schema_version": int(curated_info["meta"].get("schema_version", 0) or 0),
+            "collabs": int(curated_info["meta"].get("collabs", 0) or 0),
+            "instances": curated_info["instances"],
+            "built_at": curated_info["meta"].get("built_at", ""),
+        }
+
     (args.out / "manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 
     print(f"zip：{versioned}（{versioned.stat().st_size / 1e6:.2f} MB）")
+    if curated_info:
+        print(
+            f"联名库：{curated_info['meta'].get('collabs')} 个联名 / "
+            f"{curated_info['instances']} 条落地（{len(curated_bytes) / 1e3:.0f} KB）"
+        )
     print(f"sha256：{sha}")
     print(f"manifest：{args.out / 'manifest.json'}")
     return 0

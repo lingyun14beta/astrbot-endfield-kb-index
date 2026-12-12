@@ -1,0 +1,354 @@
+[
+  {
+    "id": "cn-cms",
+    "name": "国服官方公告 CMS",
+    "url": "https://endfield.hypergryph.com/news/",
+    "source_type": "official",
+    "server_id": "cn",
+    "region_id": "cn"
+  },
+  {
+    "id": "global-cms",
+    "name": "国际服官方公告 CMS",
+    "url": "https://endfield.gryphline.com/en-us/news/",
+    "source_type": "official",
+    "server_id": "global_americas_europe",
+    "region_id": "us"
+  },
+  {
+    "id": "game8",
+    "name": "Game8 联动汇总",
+    "url": "https://game8.jp/arknights-endfield/785679",
+    "source_type": "community",
+    "server_id": "global_asia",
+    "region_id": "jp"
+  },
+  {
+    "id": "moegirl",
+    "name": "萌娘百科 终末地条目",
+    "url": "https://zh.moegirl.org.cn/明日方舟：终末地",
+    "source_type": "community",
+    "server_id": "cn",
+    "region_id": "cn"
+  },
+  {
+    "id": "vgover",
+    "name": "电玩帮 版本联动汇总",
+    "url": "",
+    "source_type": "community",
+    "server_id": "cn",
+    "region_id": "cn"
+  },
+  {
+    "id": "steam-news",
+    "name": "Steam 新闻接口",
+    "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=4732690",
+    "source_type": "official",
+    "server_id": "global_americas_europe",
+    "region_id": "us"
+  },
+  {
+    "id": "round1",
+    "name": "ROUND1 官方联动页",
+    "url": "https://www.round1.co.jp/collaboration/",
+    "source_type": "official",
+    "server_id": "global_asia",
+    "region_id": "jp"
+  },
+  {
+    "id": "sg-weibo",
+    "name": "官方微博 @明日方舟终末地",
+    "url": "https://weibo.com/u/7745672941",
+    "source_type": "official",
+    "server_id": "cn",
+    "region_id": "cn",
+    "last_checked": "2026-12-10"
+  },
+  {
+    "id": "x-akendfield",
+    "name": "官方 X @AKEndfield",
+    "url": "https://x.com/AKEndfield",
+    "source_type": "official",
+    "server_id": "global_americas_europe",
+    "last_checked": "2026-12-10"
+  },
+  {
+    "id": "x-akendfield-jp",
+    "name": "官方 X @AKEndfieldJP",
+    "url": "https://x.com/AKEndfieldJP",
+    "source_type": "official",
+    "server_id": "global_asia",
+    "region_id": "jp",
+    "last_checked": "2026-12-10"
+  },
+  {
+    "id": "epic-games",
+    "name": "Fortnite 官方道具页",
+    "url": "https://www.fortnite.com/item-shop/outfits/perlica-948de49c",
+    "source_type": "official",
+    "server_id": "global_americas_europe",
+    "last_checked": "2026-12-10"
+  },
+  {
+    "id": "gigo",
+    "name": "GiGO 官方活动页",
+    "url": "https://www.gigo.co.jp/campaigns/2026-07-akendfield-cp",
+    "source_type": "official",
+    "server_id": "global_asia",
+    "region_id": "jp",
+    "last_checked": "2026-12-10"
+  },
+  {
+    "id": "animate",
+    "name": "Animate Gratte 官方页",
+    "url": "https://www.animate.co.jp/gratte/",
+    "source_type": "official",
+    "server_id": "global_asia",
+    "region_id": "jp"
+  },
+  {
+    "id": "fivetowers",
+    "name": "FIVE TOWERS 官方站",
+    "url": "https://5tower-collabo.com/",
+    "source_type": "official",
+    "server_id": "global_asia",
+    "region_id": "jp"
+  },
+  {
+    "id": "prtimes",
+    "name": "PR TIMES 官方新闻稿",
+    "url": "https://prtimes.jp/",
+    "source_type": "official",
+    "server_id": "global_asia",
+    "region_id": "jp"
+  },
+  {
+    "id": "zone-energy",
+    "name": "ZONe ENERGY 官方活动页",
+    "url": "https://zone-energy.jp/",
+    "source_type": "official",
+    "server_id": "global_asia",
+    "region_id": "jp",
+    "last_checked": "2026-12-10"
+  },
+  {
+    "id": "shibuya-tsutaya",
+    "name": "SHIBUYA TSUTAYA 官方活动页",
+    "url": "https://shibuyatsutaya.tsite.jp/article/1954.html",
+    "source_type": "official",
+    "server_id": "global_asia",
+    "region_id": "jp",
+    "last_checked": "2026-12-10"
+  },
+  {
+    "id": "pizza-la",
+    "name": "PIZZA-LA 官方站",
+    "url": "https://www.pizza-la.co.jp/",
+    "source_type": "official",
+    "server_id": "global_asia",
+    "region_id": "jp",
+    "last_checked": "2026-12-10"
+  },
+  {
+    "id": "beard-papas",
+    "name": "Beard Papa's 日本官网",
+    "url": "https://www.beardpapas.jp/",
+    "source_type": "official",
+    "server_id": "global_asia",
+    "region_id": "jp",
+    "last_checked": "2026-12-10"
+  },
+  {
+    "id": "bk-weibo",
+    "name": "汉堡王中国官方微博",
+    "url": "https://weibo.com/u/2001185053",
+    "source_type": "official",
+    "server_id": "cn",
+    "region_id": "cn",
+    "last_checked": "2026-12-11"
+  },
+  {
+    "id": "nayuki-weibo",
+    "name": "奈雪的茶官方微博",
+    "url": "https://weibo.com/u/5884674413",
+    "source_type": "official",
+    "server_id": "cn",
+    "region_id": "cn",
+    "last_checked": "2026-12-11"
+  },
+  {
+    "id": "lawson-weibo",
+    "name": "罗森中国官方微博",
+    "url": "https://weibo.com/u/7373290729",
+    "source_type": "official",
+    "server_id": "cn",
+    "region_id": "cn",
+    "last_checked": "2026-12-11"
+  },
+  {
+    "id": "uniqlo-weibo",
+    "name": "优衣库官方微博",
+    "url": "https://weibo.com/u/2212667031",
+    "source_type": "official",
+    "server_id": "cn",
+    "region_id": "cn",
+    "last_checked": "2026-12-11"
+  },
+  {
+    "id": "alipay-weibo",
+    "name": "支付宝官方微博",
+    "url": "https://weibo.com/u/1891502860",
+    "source_type": "official",
+    "server_id": "cn",
+    "region_id": "cn",
+    "last_checked": "2026-12-11"
+  },
+  {
+    "id": "flydigi-weibo",
+    "name": "飞智官方微博",
+    "url": "https://weibo.com/u/2441862714",
+    "source_type": "official",
+    "server_id": "cn",
+    "region_id": "cn",
+    "last_checked": "2026-12-11"
+  },
+  {
+    "id": "gamemeca",
+    "name": "GameMeca 韩国游戏媒体",
+    "url": "https://www.gamemeca.com/",
+    "source_type": "community",
+    "server_id": "global_asia",
+    "region_id": "kr"
+  },
+  {
+    "id": "khgames",
+    "name": "경향게임스 韩国游戏媒体",
+    "url": "https://www.khgames.co.kr/",
+    "source_type": "community",
+    "server_id": "global_asia",
+    "region_id": "kr"
+  },
+  {
+    "id": "donga",
+    "name": "东亚日报 Biz",
+    "url": "https://bizn.donga.com/",
+    "source_type": "community",
+    "server_id": "global_asia",
+    "region_id": "kr"
+  },
+  {
+    "id": "x-akendfield-zht",
+    "name": "官方 X @AKEndfieldZHT（繁中）",
+    "url": "https://x.com/AKEndfieldZHT",
+    "source_type": "official",
+    "server_id": "global_asia",
+    "region_id": "tw",
+    "last_checked": "2026-12-11"
+  },
+  {
+    "id": "x-akendfield-kr",
+    "name": "官方 X @AKEndfieldKR",
+    "url": "https://x.com/AKEndfieldKR",
+    "source_type": "official",
+    "server_id": "global_asia",
+    "region_id": "kr",
+    "last_checked": "2026-12-12"
+  },
+  {
+    "id": "nana-coffee",
+    "name": "NANA Coffee Roasters 官方 Facebook",
+    "url": "https://www.facebook.com/nanacoffeeroasters",
+    "source_type": "official",
+    "server_id": "global_asia",
+    "region_id": "th",
+    "last_checked": "2026-12-12"
+  },
+  {
+    "id": "x-akendfield-br",
+    "name": "官方 X @AKEndfieldBR",
+    "url": "https://x.com/AKEndfieldBR",
+    "source_type": "official",
+    "server_id": "global_americas_europe",
+    "region_id": "br",
+    "last_checked": "2026-12-12"
+  },
+  {
+    "id": "snowtee",
+    "name": "Snowtee 官方 Facebook",
+    "url": "",
+    "source_type": "official",
+    "server_id": "global_asia",
+    "region_id": "th"
+  },
+  {
+    "id": "titik-temu",
+    "name": "Titik Temu Coffee 官方 Instagram",
+    "url": "",
+    "source_type": "official",
+    "server_id": "global_asia",
+    "region_id": "id"
+  },
+  {
+    "id": "orb-cafe",
+    "name": "ORBcafe 官方 Facebook",
+    "url": "",
+    "source_type": "official",
+    "server_id": "global_asia",
+    "region_id": "jp"
+  },
+  {
+    "id": "picplay",
+    "name": "PicaPlay 官方",
+    "url": "",
+    "source_type": "official",
+    "server_id": "global_asia",
+    "region_id": "kr"
+  },
+  {
+    "id": "bandai-shokugan",
+    "name": "万代南梦宫潮玩 官方",
+    "url": "",
+    "source_type": "official",
+    "server_id": "cn",
+    "region_id": "cn"
+  },
+  {
+    "id": "koi-the",
+    "name": "KOI Thé 官方",
+    "url": "",
+    "source_type": "official",
+    "server_id": "global_asia"
+  },
+  {
+    "id": "nagahama-whisky",
+    "name": "長濱蒸溜所 官方 X",
+    "url": "https://x.com/nagahama_whisky",
+    "source_type": "official",
+    "server_id": "global_asia",
+    "region_id": "jp"
+  },
+  {
+    "id": "dxracer",
+    "name": "DXRacer 官方",
+    "url": "https://www.dxracer.cn/",
+    "source_type": "official",
+    "server_id": "global_americas_europe",
+    "region_id": "eu"
+  },
+  {
+    "id": "kopitagram",
+    "name": "Kopitagram Coffee 官方",
+    "url": "",
+    "source_type": "official",
+    "server_id": "global_asia",
+    "region_id": "id"
+  },
+  {
+    "id": "coco-bubble-tea",
+    "name": "CoCo Bubble Tea 官方",
+    "url": "",
+    "source_type": "official",
+    "server_id": "global_asia",
+    "region_id": "th"
+  }
+]

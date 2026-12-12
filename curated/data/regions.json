@@ -1,0 +1,16 @@
+[
+  { "id": "cn", "server_id": "cn", "name": "中国大陆", "sort_order": 1 },
+  { "id": "jp", "server_id": "global_asia", "name": "日本", "sort_order": 2 },
+  { "id": "kr", "server_id": "global_asia", "name": "韩国", "sort_order": 3 },
+  { "id": "tw", "server_id": "global_asia", "name": "台湾", "sort_order": 4 },
+  { "id": "hk", "server_id": "global_asia", "name": "香港", "sort_order": 5 },
+  { "id": "sea", "server_id": "global_asia", "name": "东南亚", "sort_order": 6 },
+  { "id": "th", "server_id": "global_asia", "name": "泰国", "sort_order": 7 },
+  { "id": "id", "server_id": "global_asia", "name": "印度尼西亚", "sort_order": 8 },
+  { "id": "my", "server_id": "global_asia", "name": "马来西亚", "sort_order": 9 },
+  { "id": "sg", "server_id": "global_asia", "name": "新加坡", "sort_order": 10 },
+  { "id": "us", "server_id": "global_americas_europe", "name": "美国", "sort_order": 11 },
+  { "id": "ca", "server_id": "global_americas_europe", "name": "加拿大", "sort_order": 12 },
+  { "id": "eu", "server_id": "global_americas_europe", "name": "欧洲", "sort_order": 13 },
+  { "id": "br", "server_id": "global_americas_europe", "name": "巴西", "sort_order": 14 }
+]
