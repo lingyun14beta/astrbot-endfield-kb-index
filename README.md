@@ -70,18 +70,34 @@ python tools/build_index.py --plugin-dir ../astrbot_plugin_endfield_kb \
 ## 打包
 
 ```bash
-python scripts/package.py --input dist/endfield_kb.sqlite3 --version 1.7.2-r3 --out dist
+# 只打剧情索引
+python scripts/package.py --input dist/endfield_kb.sqlite3 --version 1.7.2-r4 --out dist
+
+# 连联名库一起打（一个压缩包，两个数据库）
+python tools/build_curated.py --out dist/curated.sqlite3
+python scripts/package.py --input dist/endfield_kb.sqlite3 --version 1.7.2-r4 \
+    --curated dist/curated.sqlite3 --min-plugin 1.4.33 --db-sequence 4 --out dist
 ```
 
-产出 zip、`.sha256` 与 `manifest.json`。`manifest.json` 的字段：
+压缩包内成员：
+
+| 成员 | 用途 |
+|---|---|
+| `endfield_kb.sqlite3` | 剧情索引（插件按第一个 `.sqlite3` 安装，旧版本只认这个） |
+| `z_curated.sqlite3` | 联名库；名字刻意排在后面，旧插件解压时不会先拿到它 |
+
+产出 zip、`.sha256`、`curated.sqlite3`（单独一份）与 `manifest.json`。`manifest.json` 的字段：
 
 | 字段 | 用途 |
 |---|---|
-| `release_id` | 与索引内 `meta.release` 对应 |
+| `release_id` | 与索引内 `meta.release` 对应；联名库变了也要换一个新版本号 |
+| `db_sequence` | 数据库序号，插件的兼容窗口按它判断 |
+| `compatible_since` | 兼容的最旧序号，默认最近 3 个 |
 | `schema_version` | 必须与插件一致，否则拒绝加载 |
-| `plugin_min_version` | 低于该版本的插件不提示升级 |
-| `sha256` / `size` | 下载后校验 |
+| `min_plugin_version` | 低于该版本不提示升级；带联名库的包要写 1.4.33 起 |
+| `sha256` / `size` | 下载后校验（整包） |
 | `urls` | 按顺序尝试；GitHub 优先，ModelScope 兜底 |
+| `curated` | 联名库的 `member` / `sha256` / `size` / `collabs` / `instances`，供页面显示与排查 |
 
 ## 发布
 

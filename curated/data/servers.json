@@ -1,0 +1,23 @@
+[
+  {
+    "id": "cn",
+    "name": "国服",
+    "timezone": "Asia/Shanghai",
+    "launch_at": "2026-01-22",
+    "sort_order": 1
+  },
+  {
+    "id": "global_asia",
+    "name": "国际服 Asia",
+    "timezone": "Asia/Shanghai",
+    "launch_at": "2026-01-22",
+    "sort_order": 2
+  },
+  {
+    "id": "global_americas_europe",
+    "name": "国际服 Americas/Europe",
+    "timezone": "Etc/GMT+5",
+    "launch_at": "2026-01-22",
+    "sort_order": 3
+  }
+]
