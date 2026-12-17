@@ -23,6 +23,7 @@ from pathlib import Path
 
 MEMBER = "endfield_kb.sqlite3"
 CURATED_MEMBER = "z_curated.sqlite3"
+YUNWIKI_MEMBER = "z_yunwiki.sqlite3"
 FIXED_TIME = (1980, 1, 1, 0, 0, 0)
 
 
@@ -55,6 +56,17 @@ def write_zip(db_path: Path, target: Path, extras: dict[str, bytes] | None = Non
     return hashlib.sha256(target.read_bytes()).hexdigest()
 
 
+def read_yunwiki(path: Path) -> dict:
+    """读取 YunWiki 库的 meta 与计数。"""
+    con = sqlite3.connect(f"file:{path.as_posix()}?mode=ro", uri=True)
+    try:
+        meta = dict(con.execute("SELECT k, v FROM meta"))
+        pages = con.execute("SELECT count(*) FROM pages").fetchone()[0]
+        return {"meta": meta, "pages": int(pages)}
+    finally:
+        con.close()
+
+
 def read_curated(path: Path) -> dict:
     """读取联名库的 meta 与计数。"""
     con = sqlite3.connect(f"file:{path.as_posix()}?mode=ro", uri=True)
@@ -83,6 +95,12 @@ def main() -> int:
         type=Path,
         default=None,
         help="联名库 sqlite，一起打进压缩包并写进清单",
+    )
+    parser.add_argument(
+        "--yunwiki",
+        type=Path,
+        default=None,
+        help="YunWiki 页面库 sqlite，一起打进压缩包并写进清单",
     )
     parser.add_argument(
         "--db-sequence", type=int, default=0, help="数据库序号，如 4；留空从 -rN 推断"
@@ -117,7 +135,18 @@ def main() -> int:
             f"{curated_sha}  curated.sqlite3\n", encoding="utf-8"
         )
 
-    extras = {CURATED_MEMBER: curated_bytes} if curated_bytes else None
+    yunwiki_bytes = None
+    yunwiki_info = None
+    if args.yunwiki:
+        yunwiki_info = read_yunwiki(args.yunwiki)
+        yunwiki_bytes = args.yunwiki.read_bytes()
+
+    extras = {}
+    if curated_bytes:
+        extras[CURATED_MEMBER] = curated_bytes
+    if yunwiki_bytes:
+        extras[YUNWIKI_MEMBER] = yunwiki_bytes
+    extras = extras or None
     versioned = args.out / f"endfield_kb-{args.version}.sqlite3.zip"
     sha = write_zip(args.input, versioned, extras)
 
@@ -149,6 +178,17 @@ def main() -> int:
             f"{args.modelscope}/repo?Revision=master&FilePath={latest.name}",
         ],
     }
+    if yunwiki_info:
+        manifest["yunwiki"] = {
+            "member": YUNWIKI_MEMBER,
+            "sha256": hashlib.sha256(yunwiki_bytes).hexdigest(),
+            "size": len(yunwiki_bytes),
+            "schema_version": int(yunwiki_info["meta"].get("schema_version", 0) or 0),
+            "pages": yunwiki_info["pages"],
+            "characters": int(yunwiki_info["meta"].get("characters", 0) or 0),
+            "built_at": yunwiki_info["meta"].get("built_at", ""),
+        }
+
     if curated_info:
         manifest["curated"] = {
             "member": CURATED_MEMBER,
@@ -170,6 +210,8 @@ def main() -> int:
             f"联名库：{curated_info['meta'].get('collabs')} 个联名 / "
             f"{curated_info['instances']} 条落地（{len(curated_bytes) / 1e3:.0f} KB）"
         )
+    if yunwiki_info:
+        print(f"YunWiki：{yunwiki_info['pages']} 页（{len(yunwiki_bytes) / 1e6:.2f} MB）")
     print(f"sha256：{sha}")
     print(f"manifest：{args.out / 'manifest.json'}")
     return 0
