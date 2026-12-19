@@ -2,7 +2,7 @@
   "release_id": "endfield-1.7.2-r9",
   "manifest_version": 1,
   "db_sequence": 9,
-  "compatible_since": 7,
+  "compatible_since": 3,
   "schema_version": 2,
   "min_plugin_version": "1.6.1",
   "plugin_min_version": "1.6.1",

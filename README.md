@@ -37,7 +37,7 @@ dist/
 | 写法 | 含义 |
 |---|---|
 | `1.7.2` | 语料版本，跟着 PRTS 走 |
-| `1.7.2-r9` | **当前索引**：一个压缩包装三个库：剧情索引（正文与统计沿用 r3）、联名库、YunWiki（567 页 / 739,344 字）；最低插件 1.6.1；剧情库 meta 附带 `db_sequence` 与 `package_release` |
+| `1.7.2-r9` | **当前索引**：一个压缩包装三个库：剧情索引（正文与统计沿用 r3）、联名库、YunWiki（567 页 / 739,344 字）；最低插件 1.6.1；兼容 r3–r9；剧情库 meta 附带 `db_sequence` 与 `package_release` |
 | `1.7.2-r8` | 上一版：三个库，YunWiki（567 页 / 739,344 字）；插件 1.5.0 起安装三个库 |
 | `1.7.2-r5` | 历史版本：三个库，YunWiki（531 页 / 667,553 字）；插件 1.5.0 起安装三个库 |
 | `1.7.2-r4` | 历史版本：两个库，包内增加联名库；插件 1.4.33 起识别 |
@@ -86,7 +86,7 @@ python tools/build_curated.py --out dist/curated.sqlite3
 python tools/build_yunwiki.py --src <wiki_gen/out> --out dist/yunwiki.sqlite3
 python scripts/package.py --input dist/endfield_kb-1.7.2-r3.sqlite3 --version 1.7.2-r9 \
     --curated dist/curated.sqlite3 --yunwiki dist/yunwiki.sqlite3 \
-    --min-plugin 1.6.1 --db-sequence 9 --out dist
+    --min-plugin 1.6.1 --db-sequence 9 --compatible-since 3 --out dist
 ```
 
 打包时会复制剧情库，并在副本的 `meta` 表写入 `package_release`（如 `endfield-1.7.2-r9`）与 `db_sequence`；原始 `--input` 文件不会被修改。
@@ -105,7 +105,7 @@ python scripts/package.py --input dist/endfield_kb-1.7.2-r3.sqlite3 --version 1.
 |---|---|
 | `release_id` | 与索引内 `meta.release` 对应；联名库变了也要换一个新版本号 |
 | `db_sequence` | 数据库序号，插件的兼容窗口按它判断 |
-| `compatible_since` | 兼容的最旧序号，默认最近 3 个 |
+| `compatible_since` | 兼容的最旧序号；默认最近 3 个，r9 显式设为 3 |
 | `schema_version` | 必须与插件一致，否则拒绝加载 |
 | `min_plugin_version` | 低于该版本不提示升级；带联名库的包写 1.4.33 起，带 YunWiki 的包写 1.5.0 起，r9 起为 1.6.1 |
 | `sha256` / `size` | 下载后校验（整包） |
