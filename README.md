@@ -6,7 +6,7 @@
 - 本仓库：<https://github.com/lingyun14beta/astrbot-endfield-kb-index>
 - ModelScope 镜像：<https://modelscope.cn/datasets/lingyun14/astrbot-endfield-kb-index>
 
-当前索引：`1.7.2-r8`，17,056 篇 / 3,812,015 字 / 出处 9,762 处，schema 2；剧情正文沿用 r3，包内含联名库与 YunWiki 页面库（567 页 / 739,344 字）。已清理噪声、标题去重、引用解析，并用 `doc_kind` 区分图鉴、短文、邮件、任务等形式。
+当前索引：`1.7.2-r9`，17,056 篇 / 3,812,015 字 / 出处 9,762 处，schema 2；剧情正文沿用 r3，包内含联名库与 YunWiki 页面库（567 页 / 739,344 字）；最低插件版本 1.6.1。已清理噪声、标题去重、引用解析，并用 `doc_kind` 区分图鉴、短文、邮件、任务等形式。
 
 ## 目录
 
@@ -24,7 +24,7 @@
 
 ```
 dist/
-├─ endfield_kb-1.7.2-r8.sqlite3.zip
+├─ endfield_kb-1.7.2-r9.sqlite3.zip
 ├─ endfield_kb-latest.sqlite3.zip
 ├─ *.sha256
 └─ manifest.json
@@ -37,8 +37,9 @@ dist/
 | 写法 | 含义 |
 |---|---|
 | `1.7.2` | 语料版本，跟着 PRTS 走 |
-| `1.7.2-r8` | **当前索引**：一个压缩包装三个库：剧情索引（正文与统计沿用 r3）、联名库、YunWiki（567 页 / 739,344 字）；插件 1.5.0 起安装三个库 |
-| `1.7.2-r5` | 上一版：三个库，YunWiki（531 页 / 667,553 字）；插件 1.5.0 起安装三个库 |
+| `1.7.2-r9` | **当前索引**：一个压缩包装三个库：剧情索引（正文与统计沿用 r3）、联名库、YunWiki（567 页 / 739,344 字）；最低插件 1.6.1；剧情库 meta 附带 `db_sequence` 与 `package_release` |
+| `1.7.2-r8` | 上一版：三个库，YunWiki（567 页 / 739,344 字）；插件 1.5.0 起安装三个库 |
+| `1.7.2-r5` | 历史版本：三个库，YunWiki（531 页 / 667,553 字）；插件 1.5.0 起安装三个库 |
 | `1.7.2-r4` | 历史版本：两个库，包内增加联名库；插件 1.4.33 起识别 |
 | `1.7.2-r3` | 历史版本：清理噪声、标题去重、引用解析、空集合回填；`doc_kind` 保留，schema 仍为 2 |
 | `1.7.2-r2` | 历史版本：增加 `doc_kind`，区分图鉴、短文、邮件、任务、提示、语音与互动 |
@@ -49,11 +50,11 @@ dist/
 
 修订号只解决「语料没变、我们的产物变了」。语料一变，前面的版本号跟着变，修订号从 `r1` 重新开始。
 
-- Tag：`data-v1.7.2-r8`，一版一 tag，资产只读
-- 版本化资产：`endfield_kb-1.7.2-r8.sqlite3.zip`
+- Tag：`data-v1.7.2-r9`，一版一 tag，资产只读
+- 版本化资产：`endfield_kb-1.7.2-r9.sqlite3.zip`
 - 别名资产：`endfield_kb-latest.sqlite3.zip`，覆盖更新
-- 索引内 `meta.index_version` 写的就是这个版本号，插件读它判断要不要更新
-- zip 使用固定成员名（`endfield_kb.sqlite3` / `z_curated.sqlite3` / `z_yunwiki.sqlite3`）与固定时间戳，**同样的 sqlite 每次打包得到同样的 sha256**
+- 清单里的 `release_id` / `db_sequence` 由插件写入 `current.json`；剧情库 `meta.index_version` 只表示剧情正文修订，r9 中仍是 `1.7.2-r3`
+- zip 使用固定成员名（`endfield_kb.sqlite3` / `z_curated.sqlite3` / `z_yunwiki.sqlite3`）与固定时间戳，**同一份 sqlite 与同一发布参数（版本、序号）每次打包得到同样的 sha256**
 
 ## 构建
 
@@ -72,7 +73,7 @@ python tools/build_index.py --plugin-dir ../astrbot_plugin_endfield_kb \
     --out dist/endfield_kb.sqlite3
 ```
 
-剧情索引本身没有重编，r8 包里的主库 `meta.index_version` 仍是 `1.7.2-r3`；发布清单的版本由 `package.py --version` 决定。
+剧情索引本身没有重编，r9 包里的主库 `meta.index_version` 仍是 `1.7.2-r3`；发布清单的版本由 `package.py --version` 决定。
 
 ## 打包
 
@@ -83,10 +84,12 @@ python scripts/package.py --input dist/endfield_kb.sqlite3 --version <索引版�
 # 生成联名库与 YunWiki，再和剧情索引一起打（一个压缩包，三个数据库）
 python tools/build_curated.py --out dist/curated.sqlite3
 python tools/build_yunwiki.py --src <wiki_gen/out> --out dist/yunwiki.sqlite3
-python scripts/package.py --input dist/endfield_kb.sqlite3 --version 1.7.2-r8 \
+python scripts/package.py --input dist/endfield_kb-1.7.2-r3.sqlite3 --version 1.7.2-r9 \
     --curated dist/curated.sqlite3 --yunwiki dist/yunwiki.sqlite3 \
-    --min-plugin 1.5.0 --db-sequence 8 --out dist
+    --min-plugin 1.6.1 --db-sequence 9 --out dist
 ```
+
+打包时会复制剧情库，并在副本的 `meta` 表写入 `package_release`（如 `endfield-1.7.2-r9`）与 `db_sequence`；原始 `--input` 文件不会被修改。
 
 压缩包内成员：
 
@@ -104,7 +107,7 @@ python scripts/package.py --input dist/endfield_kb.sqlite3 --version 1.7.2-r8 \
 | `db_sequence` | 数据库序号，插件的兼容窗口按它判断 |
 | `compatible_since` | 兼容的最旧序号，默认最近 3 个 |
 | `schema_version` | 必须与插件一致，否则拒绝加载 |
-| `min_plugin_version` | 低于该版本不提示升级；带联名库的包写 1.4.33 起，带 YunWiki 的包写 1.5.0 起 |
+| `min_plugin_version` | 低于该版本不提示升级；带联名库的包写 1.4.33 起，带 YunWiki 的包写 1.5.0 起，r9 起为 1.6.1 |
 | `sha256` / `size` | 下载后校验（整包） |
 | `urls` | 按顺序尝试；GitHub 优先，ModelScope 兜底 |
 | `curated` | 联名库的 `member` / `sha256` / `size` / `collabs` / `instances`，供页面显示与排查 |
@@ -114,10 +117,10 @@ python scripts/package.py --input dist/endfield_kb.sqlite3 --version 1.7.2-r8 \
 
 ```bash
 # 只发 GitHub
-python scripts/publish.py --version 1.7.2-r8
+python scripts/publish.py --version 1.7.2-r9
 
 # 同时上传 ModelScope（需要 ms CLI）
-python scripts/publish.py --version 1.7.2-r8 --mirror
+python scripts/publish.py --version 1.7.2-r9 --mirror
 ```
 
 依赖：`gh`（已登录）与 `ms`（`pip install modelscope` 后登录）。

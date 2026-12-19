@@ -18,6 +18,7 @@ import json
 import re
 import shutil
 import sqlite3
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -54,6 +55,22 @@ def write_zip(db_path: Path, target: Path, extras: dict[str, bytes] | None = Non
             info.external_attr = 0o644 << 16
             zf.writestr(info, data, compresslevel=9)
     return hashlib.sha256(target.read_bytes()).hexdigest()
+
+
+def stamp_story_meta(
+    db_path: Path, target: Path, values: dict[str, str]
+) -> None:
+    """复制剧情库并写入发布级元数据，不修改原始构建产物。"""
+    shutil.copyfile(db_path, target)
+    con = sqlite3.connect(target)
+    try:
+        con.executemany(
+            "INSERT OR REPLACE INTO meta (k, v) VALUES (?, ?)",
+            values.items(),
+        )
+        con.commit()
+    finally:
+        con.close()
 
 
 def read_yunwiki(path: Path) -> dict:
@@ -148,7 +165,15 @@ def main() -> int:
         extras[YUNWIKI_MEMBER] = yunwiki_bytes
     extras = extras or None
     versioned = args.out / f"endfield_kb-{args.version}.sqlite3.zip"
-    sha = write_zip(args.input, versioned, extras)
+    story_meta = {
+        "package_release": f"endfield-{args.version}",
+    }
+    if sequence:
+        story_meta["db_sequence"] = str(sequence)
+    with tempfile.TemporaryDirectory() as temp_dir:
+        stamped = Path(temp_dir) / MEMBER
+        stamp_story_meta(args.input, stamped, story_meta)
+        sha = write_zip(stamped, versioned, extras)
 
     latest = args.out / "endfield_kb-latest.sqlite3.zip"
     shutil.copy2(versioned, latest)
