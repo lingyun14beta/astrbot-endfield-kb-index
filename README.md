@@ -6,7 +6,7 @@
 - 本仓库：<https://github.com/lingyun14beta/astrbot-endfield-kb-index>
 - ModelScope 镜像：<https://modelscope.cn/datasets/lingyun14/astrbot-endfield-kb-index>
 
-当前索引：`1.7.2-r5`，17,056 篇 / 3,812,015 字 / 出处 9,762 处，schema 2；剧情正文沿用 r3，包内新增联名库与 YunWiki 页面库（531 页 / 667,553 字）。已清理噪声、标题去重、引用解析，并用 `doc_kind` 区分图鉴、短文、邮件、任务等形式。
+当前索引：`1.7.2-r8`，17,056 篇 / 3,812,015 字 / 出处 9,762 处，schema 2；剧情正文沿用 r3，包内含联名库与 YunWiki 页面库（567 页 / 739,344 字）。已清理噪声、标题去重、引用解析，并用 `doc_kind` 区分图鉴、短文、邮件、任务等形式。
 
 ## 目录
 
@@ -24,7 +24,7 @@
 
 ```
 dist/
-├─ endfield_kb-1.7.2-r5.sqlite3.zip
+├─ endfield_kb-1.7.2-r8.sqlite3.zip
 ├─ endfield_kb-latest.sqlite3.zip
 ├─ *.sha256
 └─ manifest.json
@@ -37,8 +37,9 @@ dist/
 | 写法 | 含义 |
 |---|---|
 | `1.7.2` | 语料版本，跟着 PRTS 走 |
-| `1.7.2-r5` | **当前索引**：一个压缩包装三个库：剧情索引（正文与统计沿用 r3）、联名库、YunWiki（531 页）；插件 1.5.0 起安装三个库 |
-| `1.7.2-r4` | 上一版：两个库，包内增加联名库；插件 1.4.33 起识别 |
+| `1.7.2-r8` | **当前索引**：一个压缩包装三个库：剧情索引（正文与统计沿用 r3）、联名库、YunWiki（567 页 / 739,344 字）；插件 1.5.0 起安装三个库 |
+| `1.7.2-r5` | 上一版：三个库，YunWiki（531 页 / 667,553 字）；插件 1.5.0 起安装三个库 |
+| `1.7.2-r4` | 历史版本：两个库，包内增加联名库；插件 1.4.33 起识别 |
 | `1.7.2-r3` | 历史版本：清理噪声、标题去重、引用解析、空集合回填；`doc_kind` 保留，schema 仍为 2 |
 | `1.7.2-r2` | 历史版本：增加 `doc_kind`，区分图鉴、短文、邮件、任务、提示、语音与互动 |
 | `1.7.2-r1` | 历史版本：语料升到终末地 1.7.2，新增武陵城、应龙关、景玉谷等区域剧情与档案 |
@@ -48,8 +49,8 @@ dist/
 
 修订号只解决「语料没变、我们的产物变了」。语料一变，前面的版本号跟着变，修订号从 `r1` 重新开始。
 
-- Tag：`data-v1.7.2-r5`，一版一 tag，资产只读
-- 版本化资产：`endfield_kb-1.7.2-r5.sqlite3.zip`
+- Tag：`data-v1.7.2-r8`，一版一 tag，资产只读
+- 版本化资产：`endfield_kb-1.7.2-r8.sqlite3.zip`
 - 别名资产：`endfield_kb-latest.sqlite3.zip`，覆盖更新
 - 索引内 `meta.index_version` 写的就是这个版本号，插件读它判断要不要更新
 - zip 使用固定成员名（`endfield_kb.sqlite3` / `z_curated.sqlite3` / `z_yunwiki.sqlite3`）与固定时间戳，**同样的 sqlite 每次打包得到同样的 sha256**
@@ -71,7 +72,7 @@ python tools/build_index.py --plugin-dir ../astrbot_plugin_endfield_kb \
     --out dist/endfield_kb.sqlite3
 ```
 
-剧情索引本身没有重编，r5 包里的主库 `meta.index_version` 仍是 `1.7.2-r3`；发布清单的版本由 `package.py --version` 决定。
+剧情索引本身没有重编，r8 包里的主库 `meta.index_version` 仍是 `1.7.2-r3`；发布清单的版本由 `package.py --version` 决定。
 
 ## 打包
 
@@ -82,9 +83,9 @@ python scripts/package.py --input dist/endfield_kb.sqlite3 --version <索引版�
 # 生成联名库与 YunWiki，再和剧情索引一起打（一个压缩包，三个数据库）
 python tools/build_curated.py --out dist/curated.sqlite3
 python tools/build_yunwiki.py --src <wiki_gen/out> --out dist/yunwiki.sqlite3
-python scripts/package.py --input dist/endfield_kb.sqlite3 --version 1.7.2-r5 \
+python scripts/package.py --input dist/endfield_kb.sqlite3 --version 1.7.2-r8 \
     --curated dist/curated.sqlite3 --yunwiki dist/yunwiki.sqlite3 \
-    --min-plugin 1.5.0 --db-sequence 5 --out dist
+    --min-plugin 1.5.0 --db-sequence 8 --out dist
 ```
 
 压缩包内成员：
@@ -113,10 +114,10 @@ python scripts/package.py --input dist/endfield_kb.sqlite3 --version 1.7.2-r5 \
 
 ```bash
 # 只发 GitHub
-python scripts/publish.py --version 1.7.2-r5
+python scripts/publish.py --version 1.7.2-r8
 
 # 同时上传 ModelScope（需要 ms CLI）
-python scripts/publish.py --version 1.7.2-r5 --mirror
+python scripts/publish.py --version 1.7.2-r8 --mirror
 ```
 
 依赖：`gh`（已登录）与 `ms`（`pip install modelscope` 后登录）。

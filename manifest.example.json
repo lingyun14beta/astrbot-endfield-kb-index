@@ -1,8 +1,8 @@
 {
-  "release_id": "endfield-1.7.2-r5",
+  "release_id": "endfield-1.7.2-r8",
   "manifest_version": 1,
-  "db_sequence": 5,
-  "compatible_since": 3,
+  "db_sequence": 8,
+  "compatible_since": 6,
   "schema_version": 2,
   "min_plugin_version": "1.5.0",
   "plugin_min_version": "1.5.0",
@@ -10,20 +10,20 @@
   "characters": 3812015,
   "refs": 9762,
   "built_at": "2026-12-06 12:27:35",
-  "sha256": "a677d489bc7708be5cbe6648cb0a8788ce8c25c7daad2a7f9c64634745f3f24c",
-  "size": 16020479,
+  "sha256": "2a6cced68374b8009279652cbe78321d7a7cac9923e95838a4f6a837ab287e13",
+  "size": 16149700,
   "urls": [
     "https://github.com/lingyun14beta/astrbot-endfield-kb-index/releases/latest/download/endfield_kb-latest.sqlite3.zip",
     "https://www.modelscope.cn/api/v1/datasets/lingyun14/astrbot-endfield-kb-index/repo?Revision=master&FilePath=endfield_kb-latest.sqlite3.zip"
   ],
   "yunwiki": {
     "member": "z_yunwiki.sqlite3",
-    "sha256": "a2b4b99f2040e4e8141cdd5f25708e63b82ad65b833e98d7c2563dcc79c1adbb",
-    "size": 6451200,
+    "sha256": "e9e7973d4021c2470e204e03f8200d6f4a50b028ff5182cf8888ef8ea2c752c8",
+    "size": 7102464,
     "schema_version": 1,
-    "pages": 531,
-    "characters": 667553,
-    "built_at": "2026-12-17 22:44:11"
+    "pages": 567,
+    "characters": 739344,
+    "built_at": "2026-12-19 22:46:09"
   },
   "curated": {
     "member": "z_curated.sqlite3",
